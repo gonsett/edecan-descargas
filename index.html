@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Edecán · Tu asistente en el borde de la pantalla</title>
+<meta name="description" content="Edecán es un asistente para Windows que vive en el borde de la pantalla. Le hablás o le escribís: anota, te recuerda, te deja el correo respondido en Borradores y ordena tus carpetas. Todo te pide un sí.">
+<meta name="theme-color" content="#0E164A">
+<link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="marca/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="marca/apple-touch-icon.png">
+<link rel="preload" href="fuentes/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<a class="saltar" href="#decidis">Saltar el recorrido del día</a>
+
+<!-- Símbolo Insignia, una sola vez, reutilizado con <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="insignia" viewBox="24 24 208 208"><path d="M80 24H176A56 56 0 0 1 232 80H104L134 110H232V146H104L134 176H232A56 56 0 0 1 176 232H80A56 56 0 0 1 24 176V80A56 56 0 0 1 80 24Z"/></symbol>
+</svg>
+
+<main>
+<!-- ==========================================================
+     EL DÍA. Cada .tramo es una hora. Con JavaScript, sus piezas se
+     mudan a un escenario fijo y el scroll del visitante maneja el
+     reloj. Sin JavaScript, se leen una debajo de la otra.
+     ========================================================== -->
+<section class="dia" id="dia" aria-label="Un día con Edecán">
+
+  <div class="escenario" id="escenario">
+    <div class="fondo" id="fondo" aria-hidden="true"><div class="fondo-luz"></div><div class="fondo-sol" id="sol"></div><div class="grano"></div></div>
+    <header class="barra">
+      <a class="barra-logo" href="#dia"><img src="marca/edecan-horizontal-blanco.svg" alt="Edecán" width="124" height="32"></a>
+      <a class="boton boton-luz barra-cta" href="#descargar"><span class="b-esfera" aria-hidden="true"><i></i><i></i><i></i></span><span class="b-texto">Descargar</span></a>
+    </header>
+    <div class="reloj" id="reloj" aria-hidden="true"><span class="reloj-hh">07</span><span class="reloj-sep">:</span><span class="reloj-mm">30</span></div>
+    <div class="relatos" id="relatos"></div>
+    <div class="isla plegada" id="isla">
+      <div class="isla-cabeza">
+        <span class="isla-saludo" aria-hidden="true">Buenos días</span><span class="isla-marca"><svg width="14" height="14"><use href="#insignia"/></svg>edecán</span>
+        <span class="isla-hora" id="islaHora" aria-hidden="true">07:30</span>
+        <span class="esfera" id="esfera"></span><span class="isla-brillo" aria-hidden="true"></span>
+      </div>
+      <div class="isla-cuerpo" id="cuerpo"></div>
+    </div>
+    <div class="avisos" id="avisos" aria-hidden="true">
+      <div class="aviso" data-n="0"><b>Correo</b><span>Luis · Fotos del viaje</span></div>
+      <div class="aviso" data-n="1"><b>Recordatorio</b><span>Llamar al plomero</span></div>
+      <div class="aviso" data-n="2"><b>Calendario</b><span>Mañana 10:00 · Dentista</span></div>
+    </div>
+    <div class="tareas" aria-hidden="true">
+      <div class="tareas-centro">
+        <span class="app app-buscar"></span>
+        <span class="app app-carpeta"></span>
+        <span class="app app-web"></span>
+        <span class="app app-correo"></span>
+        <span class="app app-agenda"></span>
+        <span class="app app-edecan"><svg viewBox="24 24 208 208"><use href="#insignia"/></svg></span>
+      </div>
+      <div class="tareas-hora"><span id="tareasHora">07:30</span><span>14/12/2026</span></div>
+    </div>
+    <nav class="horas" id="horas" aria-label="Ir a una hora del día"><div class="horas-linea"><span></span></div></nav>
+  </div>
+
+  <div class="tramos" id="tramos">
+
+    <!-- 0 · Portada -->
+    <article class="tramo" data-hora="07:30" data-fin="07:30" data-nombre="Inicio">
+      <div class="relato relato-portada">
+        <h1>Decíselo una vez.<br>Edecán se acuerda por vos todo el día.</h1>
+        <p class="bajada">Un asistente para Windows que vive arriba de todo, en una isla de vidrio. Anota, te recuerda, te deja el correo respondido y ordena tus carpetas. Antes de hacer nada, te pregunta.</p>
+        <div class="acciones">
+          <a class="boton boton-luz" href="#descargar"><span class="b-esfera" aria-hidden="true"><i></i><i></i><i></i></span><span class="b-texto">Descargar para Windows</span></a>
+          <a class="boton boton-vidrio" href="#t1" data-ir="1"><span class="b-texto">Ver un día con Edecán</span></a>
+        </div>
+      </div>
+      <div class="pantalla" data-ancho="plegada"></div>
+    </article>
+
+    <!-- 1 · 07:30 Voz -->
+    <article class="tramo" id="t1" data-hora="07:30" data-fin="07:31" data-nombre="Le hablás">
+      <div class="relato">
+        <p class="relato-hora">07:30</p>
+        <h2>Se lo decís como a una persona.</h2>
+        <p>Decís “Ey Edecán” y lo que necesitás. Te muestra lo que entendió y espera tu sí. Te contesta Estrella, una voz humana, no de robot.</p>
+        <button class="boton-voz" type="button" id="voz" hidden><span class="voz-onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="voz-texto">Escuchar a Estrella</span></button>
+      </div>
+      <div class="pantalla">
+        <div class="fecha"><b>Lunes, 14 de diciembre</b><span>Alt+Espacio abre y cierra</span></div>
+        <div class="tarjeta oido">
+          <div class="onda" data-onda="28"></div>
+          <p class="oido-estado"><span class="punto-vivo"></span>Escuchando</p>
+          <p class="dicho" data-escribir=".04 .42">Ey Edecán, recordame pagar la luz a las 9.</p>
+        </div>
+        <div class="tarjeta confirmar" data-desde=".46">
+          <p class="etiqueta">Recordatorio</p>
+          <p class="titulo">Pagar la luz</p>
+          <p class="meta">Hoy a las <span class="dato">9:00</span> · te aviso con sonido</p>
+          <div class="botones">
+            <span class="boton-app suave">Cambiar</span>
+            <span class="boton-app primario" data-pulsa=".68">Agendar</span>
+          </div>
+        </div>
+        <div class="respuesta" data-desde=".74">
+          <span class="esfera chica"></span>
+          <p><b>Estrella</b> “Listo, te aviso a las nueve.”</p>
+          <span class="deshacer">Deshacer</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2 · 08:00 Resumen -->
+    <article class="tramo" data-hora="08:00" data-fin="08:02" data-nombre="Resumen">
+      <div class="relato">
+        <p class="relato-hora">08:00</p>
+        <h2>Antes del primer café, el día ya está armado.</h2>
+        <p>Te junta lo que tenés hoy y los correos que importan, en una sola mirada. Lo arma en tu computadora, sin crear ninguna cuenta.</p>
+      </div>
+      <div class="pantalla">
+        <div class="fecha"><b>Lunes, 14 de diciembre</b><span>Alt+Espacio abre y cierra</span></div>
+        <div class="tarjeta">
+          <p class="saludo">Buenos días</p>
+          <p class="sub">Hoy: 3 tareas · 3 correos importantes.</p>
+          <ul class="agenda">
+            <li data-desde=".10"><span class="dato">09:00</span>Pagar la luz</li>
+            <li data-desde=".18"><span class="dato">11:00</span>Mandar la cotización a Marta</li>
+            <li data-desde=".26"><span class="dato">16:30</span>Revisar el contrato de alquiler</li>
+          </ul>
+          <p class="seccion-app" data-desde=".34">Correo</p>
+          <ul class="correos">
+            <li data-desde=".40"><span class="punto"></span><div><p><b>Marta Ruiz</b> · Urgente: propuesta para el viernes</p><small>Dice que es urgente</small></div><span class="boton-app suave mini">Responder</span></li>
+            <li data-desde=".50"><span class="punto"></span><div><p><b>Luis</b> · Fotos del viaje</p><small>Puede esperar</small></div><span class="boton-app suave mini">Después</span></li>
+            <li data-desde=".60"><span class="punto"></span><div><p><b>Inmobiliaria</b> · Contrato firmado</p><small>Trae un adjunto</small></div><span class="boton-app suave mini">Después</span></li>
+          </ul>
+          <p class="pie-app" data-desde=".70">Se armó en esta computadora.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3 · 11:00 Correo -->
+    <article class="tramo" data-hora="11:00" data-fin="11:04" data-nombre="Correo">
+      <div class="relato">
+        <p class="relato-hora">11:00</p>
+        <h2>Escribe la respuesta. Enviarla te toca a vos.</h2>
+        <p>Lee el correo urgente y te deja la respuesta escrita en Borradores. Edecán nunca manda un correo solo: el botón de enviar es tuyo.</p>
+      </div>
+      <div class="pantalla">
+        <div class="fecha"><b>Lunes, 14 de diciembre</b><span>Alt+Espacio abre y cierra</span></div>
+        <div class="tarjeta">
+          <p class="titulo">Respuesta a Marta Ruiz</p>
+          <p class="sub">Urgente: propuesta para el viernes</p>
+          <p class="asunto"><span>Asunto</span>Re: Urgente: propuesta para el viernes</p>
+          <div class="cuerpo-correo"><p data-escribir=".06 .56">Hola Marta, gracias por escribirme. Te mando la propuesta el jueves antes de las 18, así llegás con tiempo al viernes. Saludos.</p></div>
+          <div class="botones">
+            <span class="boton-app suave">Cancelar</span>
+            <span class="boton-app primario" data-pulsa=".64">Dejar en Borradores</span>
+          </div>
+        </div>
+        <div class="respuesta" data-desde=".72">
+          <span class="esfera chica"></span>
+          <p>Quedó en Borradores. <b>No se envió nada.</b></p>
+          <span class="deshacer">Deshacer</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4 · 15:00 Enfoque -->
+    <article class="tramo" data-hora="15:00" data-fin="15:40" data-nombre="Enfoque">
+      <div class="relato">
+        <p class="relato-hora">15:00</p>
+        <h2>Para que te concentres, te cuida la puerta.</h2>
+        <p>En modo enfoque silencia los avisos y te los guarda. Cuando terminás, te los muestra juntos, con la hora en que llegó cada uno.</p>
+      </div>
+      <div class="pantalla">
+        <div class="fecha"><b>Lunes, 14 de diciembre</b><span>Alt+Espacio abre y cierra</span></div>
+        <div class="tarjeta enfoque">
+          <div class="enfoque-cabeza">
+            <div><p class="titulo">Enfoque</p><p class="sub">Silencio hasta las <span class="dato">15:50</span></p></div>
+            <p class="cuenta dato" data-cuenta="50">10:00</p>
+          </div>
+          <div class="enfoque-barra"><span data-barra></span></div>
+          <p class="seccion-app">Guardados para después</p>
+          <ul class="guardados">
+            <li data-desde=".17"><span class="dato">15:08</span><div><small>Correo</small><p>Luis · Fotos del viaje</p></div></li>
+            <li data-desde=".45"><span class="dato">15:21</span><div><small>Recordatorio</small><p>Llamar al plomero</p></div></li>
+            <li data-desde=".72"><span class="dato">15:34</span><div><small>Calendario</small><p>Mañana 10:00 · Dentista</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5 · 18:00 Carpetas -->
+    <article class="tramo" data-hora="18:00" data-fin="18:03" data-nombre="Carpetas">
+      <div class="relato">
+        <p class="relato-hora">18:00</p>
+        <h2>Ordena Descargas sin borrar nada.</h2>
+        <p>Te propone dónde va cada archivo y espera tu sí. Lo que no sabe dónde poner va a cuarentena, y todo se puede deshacer.</p>
+      </div>
+      <div class="pantalla">
+        <div class="fecha"><b>Lunes, 14 de diciembre</b><span>Alt+Espacio abre y cierra</span></div>
+        <div class="tarjeta carpetas">
+          <p class="titulo">Ordenar Descargas</p>
+          <p class="sub"><span class="dato">47</span> archivos sueltos</p>
+          <div class="sueltos" data-hasta=".44">
+            <span>factura-octubre.pdf</span><span>IMG_2231.jpg</span><span>contrato-final-v3.docx</span><span>IMG_2232.jpg</span><span>instalador-impresora.exe</span><span>resumen-tarjeta.pdf</span><span>captura-14-12.png</span><span>presupuesto.xlsx</span><span>IMG_2240.jpg</span><span>archivo(1).zip</span><span>factura-noviembre.pdf</span><span>sin-titulo.tmp</span>
+          </div>
+          <ul class="destinos" data-desde=".44">
+            <li><span>Facturas</span><b class="dato" data-contar="12">12</b></li>
+            <li><span>Fotos</span><b class="dato" data-contar="21">21</b></li>
+            <li><span>Instaladores</span><b class="dato" data-contar="6">6</b></li>
+            <li><span>Documentos</span><b class="dato" data-contar="5">5</b></li>
+            <li class="cuarentena"><span>Cuarentena <small>no se borra nada</small></span><b class="dato" data-contar="3">3</b></li>
+          </ul>
+          <div class="botones">
+            <span class="boton-app suave">Ver el plan</span>
+            <span class="boton-app primario" data-pulsa=".40">Ordenar</span>
+          </div>
+        </div>
+        <div class="respuesta" data-desde=".70">
+          <span class="esfera chica"></span>
+          <p>Listo: 44 en su carpeta y 3 en cuarentena.</p>
+          <span class="deshacer">Deshacer</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6 · 23:00 Cierre -->
+    <article class="tramo" data-hora="23:00" data-fin="23:05" data-nombre="Cierre">
+      <div class="relato">
+        <p class="relato-hora">23:00</p>
+        <h2>Cierra el día con vos.</h2>
+        <p>Lo que hiciste, lo que pasa a mañana y tus hábitos con su racha. Mañana a las 7:30 te tiene el resumen listo otra vez.</p>
+      </div>
+      <div class="pantalla">
+        <div class="fecha"><b>Lunes, 14 de diciembre</b><span>Alt+Espacio abre y cierra</span></div>
+        <div class="tarjeta">
+          <p class="saludo">Cierre del día</p>
+          <p class="sub">Un día tranquilo.</p>
+          <ul class="hechas">
+            <li data-desde=".08"><span class="tilde"></span>Pagar la luz<span class="dato">09:00</span></li>
+            <li data-desde=".16"><span class="tilde"></span>Mandar la cotización a Marta<span class="dato">11:00</span></li>
+            <li data-desde=".24"><span class="tilde"></span>Revisar el contrato de alquiler<span class="dato">16:30</span></li>
+            <li class="pendiente"><span class="tilde"></span>Llamar al contador<span class="dato">18:00</span></li>
+          </ul>
+          <p class="seccion-app">Hábitos</p>
+          <ul class="habitos">
+            <li><div><p>Caminar 30 minutos</p><small><span class="dato">12</span> días seguidos</small></div><span class="racha" data-dias="7" data-hoy=".40"></span></li>
+            <li><div><p>Leer antes de dormir</p><small><span class="dato">5</span> días seguidos</small></div><span class="racha" data-dias="5" data-hoy=".55"></span></li>
+          </ul>
+          <div class="botones">
+            <span class="boton-app suave">Listo</span>
+            <span class="boton-app primario" data-pulsa=".72">Pasar 1 a mañana</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ==========================================================
+     VOS DECIDÍS. El eco del gesto: cada promesa se confirma
+     con el mismo botón que se aprieta en la isla.
+     ========================================================== -->
+<section class="decidis" id="decidis">
+  <div class="decidis-cabeza">
+    <h2>Nada pasa hasta que apretás&nbsp;que&nbsp;sí.</h2>
+    <p>Un asistente que hace cosas en tu computadora tiene que ganarse la confianza. Por eso todo lo que toca pasa primero por vos.</p>
+  </div>
+  <ol class="promesas">
+    <li class="promesa">
+      <div><h3>Todo te pide un sí.</h3><p>Antes de agendar, escribir u ordenar, te muestra lo que va a hacer. Si no lo confirmás, no pasa.</p></div>
+      <div class="borde-pantalla"><div class="muestra" aria-live="polite"><span class="estado"><span class="boton-app suave">Cambiar</span><button type="button" class="boton-app primario eco">Agendar</button></span><span class="estado" hidden><span class="nota-app">Agendado para las <span class="dato">9:00</span></span><button type="button" class="boton-app suave">Deshacer</button></span></div></div>
+    </li>
+    <li class="promesa">
+      <div><h3>Todo se puede deshacer.</h3><p>Cada cosa que hizo queda anotada, con su botón para volver atrás.</p></div>
+      <div class="borde-pantalla"><div class="muestra" aria-live="polite"><span class="estado"><span class="nota-app">Listo, te aviso a las nueve.</span><button type="button" class="boton-app suave eco">Deshacer</button></span><span class="estado" hidden><span class="nota-app">Deshecho. No quedó nada.</span><button type="button" class="boton-app suave">Rehacer</button></span></div></div>
+    </li>
+    <li class="promesa">
+      <div><h3>Nunca envía un correo.</h3><p>Lee, resume y escribe la respuesta. La deja en Borradores para que la mandes vos.</p></div>
+      <div class="borde-pantalla"><div class="muestra" aria-live="polite"><span class="estado"><span class="nota-app">Respuesta a Marta</span><button type="button" class="boton-app primario eco">Dejar en Borradores</button></span><span class="estado" hidden><span class="nota-app">En Borradores. No se envió.</span><button type="button" class="boton-app suave">Deshacer</button></span></div></div>
+    </li>
+    <li class="promesa">
+      <div><h3>Nunca borra un archivo.</h3><p>Ordena tus carpetas y lo que duda lo aparta en cuarentena, entero.</p></div>
+      <div class="borde-pantalla"><div class="muestra" aria-live="polite"><span class="estado"><span class="nota-app">Cuarentena · <span class="dato">3</span> archivos</span><button type="button" class="boton-app suave eco">Ver</button></span><span class="estado" hidden><span class="nota-app">Están enteros, sin borrar.</span><button type="button" class="boton-app suave">Cerrar</button></span></div></div>
+    </li>
+    <li class="promesa">
+      <div><h3>Lo sensible queda en tu compu.</h3><p>Tus tareas, tus notas y tu correo se guardan en tu computadora. Tu voz se transcribe ahí mismo.</p></div>
+      <div class="borde-pantalla"><div class="muestra"><span class="estado"><span class="nota-app">Todo se guarda en esta computadora.</span></span></div></div>
+    </li>
+  </ol>
+</section>
+
+<!-- ==========================================================
+     QUÉ PEDIRLE. Frases reales que Edecán entiende.
+     ========================================================== -->
+<section class="pedidos" id="pedidos">
+  <div class="pedidos-texto">
+    <h2>Sin comandos. Le hablás como a una persona.</h2>
+    <p>Decí <span class="tecla">Ey Edecán</span> o apretá <span class="tecla">Alt</span>+<span class="tecla">Espacio</span> y escribilo. Tocá una frase y mirá qué hace.</p>
+    <ul class="frases">
+      <li><button type="button" class="frase" data-tipo="Recordatorio" data-contesta="Mañana 9:00 · te aviso"><span class="frase-dice">Recordame pagar la luz mañana a las 9</span><span class="frase-tipo">Recordatorio</span></button></li>
+      <li><button type="button" class="frase" data-tipo="Correo" data-contesta="Borrador listo para Marta"><span class="frase-dice">Respondele a Marta que el jueves se lo mando</span><span class="frase-tipo">Correo</span></button></li>
+      <li><button type="button" class="frase" data-tipo="Enfoque" data-contesta="Silencio hasta las 16:00"><span class="frase-dice">Silencio una hora, que tengo que concentrarme</span><span class="frase-tipo">Enfoque</span></button></li>
+      <li><button type="button" class="frase" data-tipo="Carpetas" data-contesta="47 archivos · los ordeno"><span class="frase-dice">Ordená Descargas</span><span class="frase-tipo">Carpetas</span></button></li>
+      <li><button type="button" class="frase" data-tipo="Hábito" data-contesta="Caminar · 13 días seguidos"><span class="frase-dice">Hoy caminé media hora</span><span class="frase-tipo">Hábito</span></button></li>
+    </ul>
+  </div>
+  <div class="pedidos-isla">
+    <div class="borde-pantalla">
+      <div class="mini-isla" aria-live="polite">
+        <p class="mini-dice"><span class="esfera chica"></span><span id="pedidoDice">Recordame pagar la luz mañana a las 9</span></p>
+        <p class="mini-contesta"><span class="mini-tipo" id="pedidoTipo">Recordatorio</span><b id="pedidoContesta">Mañana 9:00 · te aviso</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     DESCARGA
+     ========================================================== -->
+<section class="cierre" id="descargar">
+  <div class="cierre-escena" id="cierreEscena">
+    <div class="cierre-isla" aria-hidden="true"><span class="esfera"></span><span class="cierre-isla-texto">Guardado para mañana</span><span class="cierre-isla-hora">23:00</span></div>
+    <ul class="cierre-piezas" aria-label="Lo que hizo hoy">
+      <li class="pieza"><span class="pieza-hora">9:00</span><b>Pagar la luz</b><span class="pieza-estado">Avisado</span></li>
+      <li class="pieza"><span class="pieza-hora">11:00</span><b>Respuesta a Marta</b><span class="pieza-estado">En Borradores</span></li>
+      <li class="pieza"><span class="pieza-hora">15:00</span><b>Enfoque</b><span class="pieza-estado">50 min</span></li>
+      <li class="pieza"><span class="pieza-hora">18:00</span><b>Descargas</b><span class="pieza-estado">47 en su lugar</span></li>
+      <li class="pieza"><span class="pieza-hora">23:00</span><b>Caminar</b><span class="pieza-estado">12 días</span></li>
+    </ul>
+    <p class="cierre-sello"><span class="sello-linea" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="pasa"></i></span><b>Día cerrado.</b><span class="sello-dato">5 hechas · 1 pasa a mañana</span></p>
+  </div>
+  <img class="cierre-logo" src="marca/edecan-horizontal-blanco.svg" alt="Edecán" width="186" height="48">
+  <h2>Mañana a las 7:30, tu día ya va a estar armado.</h2>
+  <p>Instalalo, decile tu nombre y pedile el resumen de mañana.</p>
+  <a class="boton boton-blanco" href="https://github.com/gonsett/edecan-descargas/releases/latest/download/Instalar-Edecan.exe"><span class="b-esfera" aria-hidden="true"><i></i><i></i><i></i></span><span class="b-texto">Descargar para Windows</span></a>
+  <p class="requisitos">Versión beta · Windows 10 y 11 de 64 bits · 190 MB</p>
+</section>
+</main>
+
+<footer class="pie">
+  <img src="marca/edecan-horizontal-blanco.svg" alt="Edecán" width="108" height="28">
+  <p>Asistente de escritorio para Windows.</p>
+  <p><a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></p>
+  <p>© 2026 Edecán</p>
+</footer>
+
+<script src="dia.js"></script>
+<script src="vida.js"></script>
+</body>
+</html>
